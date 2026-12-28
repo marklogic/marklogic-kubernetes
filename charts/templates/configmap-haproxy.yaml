@@ -97,7 +97,10 @@ data:
       http-request set-header REFERER http://{{ $releaseName }}:80   
       http-request set-header X-ML-QC-Path "{{ $appservicespath }}"
       http-request set-header X-ML-ADM-Path "{{ $adminpath }}"     
-      http-request set-header X-ML-MNG-Path "{{ $managepath }}" 
+      http-request set-header X-ML-MNG-Path "{{ $managepath }}"
+      {{- with .Values.haproxy.pathbased.defaultRedirect }}
+      http-request redirect location {{ . }} code 302 if { path / }
+      {{- end }}
       use_backend marklogic-app-services if { path {{ $appservicespath }} } || { path_beg {{ $appservicespath }}/ }
       use_backend marklogic-admin if { path {{ $adminpath }} } || { path_beg {{ $adminpath }}/ }
       use_backend marklogic-manage if { path {{ $managepath }} } || { path_beg {{ $managepath }}/ }

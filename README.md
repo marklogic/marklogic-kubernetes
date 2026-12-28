@@ -224,6 +224,7 @@ Following table lists all the parameters supported by the latest MarkLogic Helm 
 | `haproxy.stats.auth.password`                       | Password for stats page                                                                                                                                                                | `""`                       |
 | `haproxy.service.type`                              | The service type of the HAproxy                                                                                                                                                        | `ClusterIP`                |
 | `haproxy.pathbased.enabled`                         | Parameter to enable path based routing on the HAProxy Load Balancer for MarkLogic       | `false`                    |
+| `haproxy.pathbased.defaultRedirect`                 | Location to which requests for `/` are redirected when using Path based routing. Not routed by the chart's Ingress | `""`                  |
 | `haproxy.frontendPort`                              | Listening port in the Front-End section of the HAProxy when using Path based routing | `443`                  |
 | `haproxy.defaultAppServers.appservices.path`        | Path used to expose MarkLogic App-Services App-Server                           | `""`                     |
 | `haproxy.defaultAppServers.admin.path`              | Path used to expose MarkLogic Admin App-Server                                  | `""`                     |

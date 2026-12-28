@@ -387,8 +387,12 @@ haproxy:
 #  See Limitations and known Issues in the README file.               #
 #######################################################################
 
-  pathbased: 
+  pathbased:
     enabled: false
+    ## Location to which HAProxy redirects requests for exactly "/" (302). Disabled when empty.
+    ## Only applies when path based routing is enabled. The Ingress created by this chart does not route "/".
+    defaultRedirect: ""
+    # defaultRedirect: /adminUI/
 
 # This the default listening port in the Front-End section of the HAProxy when using Path based routing
   frontendPort: 443
