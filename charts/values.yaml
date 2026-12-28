@@ -142,6 +142,14 @@ topologySpreadConstraints:
 nodeSelector: {}
   # disktype: ssd
 
+## Configure Tolerations property to allow MarkLogic pods to be scheduled on tainted nodes
+## ref: https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/
+tolerations: []
+  # - key: dedicated
+  #   operator: Equal
+  #   value: marklogic
+  #   effect: NoSchedule
+
 ## Configure persistence using persistent Volume Claim
 ## ref: https://kubernetes.io/docs/concepts/storage/persistent-volumes/#persistentvolumeclaims
 ## The "" storageClass will use the default storage class for your cluster. (gp2 for EKS, standard for Minikube)
